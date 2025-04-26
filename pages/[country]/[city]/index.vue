@@ -1,7 +1,7 @@
 <template>
   <BaseLogo />
-  <BaseContainer inner-classes="flex-col gap-4">
-    <h1 class="text-2xl font-medium">Выбери маршрут</h1>
+  <BaseContainer inner-classes="flex-col gap-10">
+    <h1 class="text-5xl font-medium">Выбери маршрут</h1>
     <RouterLink class="underline" :to="`/${$route.params.country}`">
       Назад
     </RouterLink>

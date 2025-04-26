@@ -1,7 +1,7 @@
 <template>
   <BaseLogo />
-  <BaseContainer inner-classes="flex-col gap-4">
-    <h1 class="text-2xl font-medium">Выберите город</h1>
+  <BaseContainer inner-classes="flex-col gap-10">
+    <h1 class="text-5xl font-medium">Выберите город</h1>
     <RouterLink class="underline" to="/"> Назад </RouterLink>
 
     <BaseList :items="currentCities" />
