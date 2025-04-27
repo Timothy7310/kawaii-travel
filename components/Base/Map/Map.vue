@@ -3,7 +3,7 @@
     <ol-map
       ref="map"
       :loadTilesWhileAnimating="true"
-      style="height: 80vh"
+      style="height: 100%"
       @movestart="isUserInteracting = true"
     >
       <ol-view
@@ -26,32 +26,11 @@
           :positioning="'center-center'"
           :stop-event="false"
         >
-          <Drawer>
-            <DrawerTrigger as-child>
-              <SharedTotoroMarker is-animate :order-number="orderNumber" />
-            </DrawerTrigger>
-            <DrawerContent>
-              <div class="mx-auto w-full max-w-sm">
-                <DrawerHeader>
-                  <DrawerTitle v-if="title">
-                    {{ orderNumber ? `${orderNumber}.` : "" }} {{ title }}
-                  </DrawerTitle>
-                </DrawerHeader>
-                <div class="px-4">
-                  <audio v-if="audio" class="w-full" controls :src="audio">
-                    Ваш браузер не поддерживает встроенное аудио. Попробуйте
-                    скачать его
-                    <a :href="audio" download>по ссылке</a>.
-                  </audio>
-                </div>
-                <DrawerFooter>
-                  <DrawerClose as-child>
-                    <Button variant="outline">Закрыть</Button>
-                  </DrawerClose>
-                </DrawerFooter>
-              </div>
-            </DrawerContent>
-          </Drawer>
+          <BaseMarker
+            :audio="audio"
+            :order-number="orderNumber"
+            :title="title"
+          />
         </ol-overlay>
       </template>
 
@@ -68,21 +47,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from "vue";
 import { fromLonLat } from "ol/proj";
-import SharedTotoroMarker from "@/components/shared/SharedTotoroMarker.vue";
-import SharedNoFaceMarker from "@/components/shared/SharedNoFaceMarker.vue";
-
-import { Button } from "@/components/ui/button";
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "@/components/ui/drawer";
 
 const props = defineProps<{ tourRoute: any[] }>();
 

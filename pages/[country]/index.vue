@@ -1,10 +1,9 @@
 <template>
   <BaseLogo />
   <BaseContainer inner-classes="flex-col gap-10">
-    <h1 class="text-5xl font-medium">Выберите город</h1>
-    <RouterLink class="underline" to="/"> Назад </RouterLink>
-
+    <h1 class="text-4xl tab:text-5xl font-medium">Выберите город</h1>
     <BaseList :items="currentCities" />
+    <NuxtLink class="underline" to="/"> Назад </NuxtLink>
   </BaseContainer>
 </template>
 
@@ -14,6 +13,8 @@ const tripsStore = useTripsStore();
 
 const country = computed(() => route.params.country);
 const currentCities = computed(() => {
+  if (!tripsStore.trips?.countries?.length) return [];
+
   return (
     tripsStore.trips.countries.find((x) => x.name === country.value)?.cities ||
     []

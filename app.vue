@@ -1,10 +1,12 @@
 <template>
-  <NuxtErrorBoundary>
+  <!-- <NuxtErrorBoundary> -->
+  <UApp>
     <NuxtLayout>
       <NuxtLoadingIndicator />
       <NuxtPage />
     </NuxtLayout>
-  </NuxtErrorBoundary>
+  </UApp>
+  <!-- </NuxtErrorBoundary> -->
 </template>
 
 <script setup>

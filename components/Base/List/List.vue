@@ -7,7 +7,10 @@
       :key="item.id"
       class="w-full relative last:after:hidden after:w-full after:h-0.5 after:bg-gradient-to-r after:from-gray-500 after:to-cyan-900 text-center after:-bottom-5 after:left-0 after:absolute"
     >
-      <NuxtLink :to="item.url" class="text-3xl font-medium underline">
+      <NuxtLink
+        :to="item.url"
+        class="text-2xl tab:text-3xl font-medium underline"
+      >
         {{ item.title }}
       </NuxtLink>
     </li>

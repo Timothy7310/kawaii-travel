@@ -4,13 +4,62 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
   devtools: { enabled: true },
-  css: ["~/assets/css/main.css"],
+  css: [
+    "~/assets/css/main.css",
+    "vue3-openlayers/dist/vue3-openlayers.css",
+    "ol/ol.css",
+  ],
+
+  app: {
+    head: {
+      title: "Kawaii Travel — Аудиогид по Японии",
+      htmlAttrs: { lang: "ru" },
+      link: [
+        {
+          rel: "apple-touch-icon",
+          sizes: "180x180",
+          href: "/apple-touch-icon.png",
+        },
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "32x32",
+          href: "/favicon-32x32.png",
+        },
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "16x16",
+          href: "/favicon-16x16.png",
+        },
+        {
+          rel: "manifest",
+          href: "/site.webmanifest",
+        },
+        {
+          rel: "mask-icon",
+          href: "/safari-pinned-tab.svg",
+          color: "#5bbad5",
+        },
+      ],
+      meta: [
+        {
+          name: "msapplication-TileColor",
+          content: "#2b5797",
+        },
+        {
+          name: "theme-color",
+          content: "#030712",
+        },
+      ],
+    },
+  },
 
   vite: {
     plugins: [tailwindcss()],
   },
 
-  modules: ["@pinia/nuxt", "nuxt-vuefire"],
+  modules: ["@pinia/nuxt", "nuxt-vuefire", "@nuxt/ui"],
 
   vuefire: {
     config: {
