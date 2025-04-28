@@ -20,6 +20,35 @@
     >
       Назад
     </NuxtLink>
+
+    <audio
+      v-show="$route.query.test"
+      class="w-full"
+      controls
+      :src="currentTrip.points[0].audio"
+    >
+      Ваш браузер не поддерживает встроенное аудио. Попробуйте скачать его
+      <a :href="currentTrip.points[0].audio" download>по ссылке</a>.
+    </audio>
+
+    <audio
+      v-show="$route.query.test"
+      class="w-full"
+      controls="true"
+      type="audio/mpeg"
+      :src="currentTrip.points[0].audio"
+    >
+      Ваш браузер не поддерживает встроенное аудио. Попробуйте скачать его
+      <a :href="currentTrip.points[0].audio" download>по ссылке</a>.
+    </audio>
+
+    <audio
+      v-show="$route.query.test"
+      class="w-full"
+      controls="true"
+      type="audio/mpeg"
+      :src="currentTrip.points[0].audio"
+    ></audio>
   </BaseContainer>
 </template>
 
