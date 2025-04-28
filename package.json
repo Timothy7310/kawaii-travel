@@ -5,6 +5,7 @@
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
+    "dev:mobile": "npx nuxi dev -- --host 0.0.0.0",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "start": "nuxi preview",

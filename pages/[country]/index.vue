@@ -1,10 +1,7 @@
 <template>
-  <BaseLogo />
-  <BaseContainer inner-classes="flex-col gap-10">
-    <h1 class="text-4xl tab:text-5xl font-medium">Выберите город</h1>
-    <BaseList :items="currentCities" />
-    <NuxtLink class="underline" to="/"> Назад </NuxtLink>
-  </BaseContainer>
+  <h1 class="text-4xl tab:text-5xl font-medium">Выберите город</h1>
+  <BaseList :items="currentCities" />
+  <NuxtLink class="underline" to="/"> Назад </NuxtLink>
 </template>
 
 <script setup lang="ts">

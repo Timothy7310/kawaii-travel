@@ -1,6 +1,6 @@
 <template>
   <main class="mx-auto w-full max-w-screen-xl p-5">
-    <div class="flex justify-between items-center" :class="innerClasses">
+    <div class="flex items-center" :class="innerClasses">
       <slot></slot>
     </div>
   </main>

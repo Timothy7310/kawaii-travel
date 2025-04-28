@@ -12,10 +12,7 @@
           {{ orderNumber ? `${orderNumber}.` : "" }} {{ title }}
         </h2>
 
-        <audio v-if="audio" class="w-full" controls :src="audio">
-          Ваш браузер не поддерживает встроенное аудио. Попробуйте скачать его
-          <a :href="audio" download>по ссылке</a>.
-        </audio>
+        <BaseAudioPlayer v-if="audio" :audio="audio" />
 
         <UButton
           variant="outline"

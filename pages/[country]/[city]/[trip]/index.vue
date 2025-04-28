@@ -1,55 +1,23 @@
 <template>
-  <BaseLogo />
-  <BaseContainer v-if="currentTrip" inner-classes="flex-col gap-4">
-    <h1 class="text-2xl font-medium">{{ currentTrip?.title }}</h1>
-    <ClientOnly>
-      <BaseMap
-        v-if="currentPoints.length > 0"
-        :tour-route="currentPoints"
-        class="h-[80vh] w-full rounded-2xl overflow-hidden bg-gray-800 animate-pulse"
-      />
-      <template #placeholder>
-        <div
-          class="h-[80vh] w-full rounded-2xl overflow-hidden bg-gray-800 animate-pulse"
-        ></div>
-      </template>
-    </ClientOnly>
-    <NuxtLink
-      class="underline"
-      :to="`/${$route.params.country}/${$route.params.city}`"
-    >
-      Назад
-    </NuxtLink>
-
-    <audio
-      v-show="$route.query.test"
-      class="w-full"
-      controls
-      :src="currentTrip.points[0].audio"
-    >
-      Ваш браузер не поддерживает встроенное аудио. Попробуйте скачать его
-      <a :href="currentTrip.points[0].audio" download>по ссылке</a>.
-    </audio>
-
-    <audio
-      v-show="$route.query.test"
-      class="w-full"
-      controls="true"
-      type="audio/mpeg"
-      :src="currentTrip.points[0].audio"
-    >
-      Ваш браузер не поддерживает встроенное аудио. Попробуйте скачать его
-      <a :href="currentTrip.points[0].audio" download>по ссылке</a>.
-    </audio>
-
-    <audio
-      v-show="$route.query.test"
-      class="w-full"
-      controls="true"
-      type="audio/mpeg"
-      :src="currentTrip.points[0].audio"
-    ></audio>
-  </BaseContainer>
+  <h1 class="text-2xl font-medium">{{ currentTrip?.title }}</h1>
+  <ClientOnly>
+    <BaseMap
+      v-if="currentPoints.length > 0"
+      :tour-route="currentPoints"
+      class="h-full w-full rounded-2xl overflow-hidden bg-gray-800 animate-pulse"
+    />
+    <template #placeholder>
+      <div
+        class="h-full w-full rounded-2xl overflow-hidden bg-gray-800 animate-pulse"
+      ></div>
+    </template>
+  </ClientOnly>
+  <NuxtLink
+    class="underline"
+    :to="`/${$route.params.country}/${$route.params.city}`"
+  >
+    Назад
+  </NuxtLink>
 </template>
 
 <script setup lang="ts">
