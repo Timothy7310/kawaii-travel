@@ -81,4 +81,13 @@ export default defineNuxtConfig({
     firestore: true,
     storage: true,
   },
+
+  fonts: {
+    families: [
+      {
+        name: "Cherry Bomb One",
+        provider: "google",
+      },
+    ],
+  },
 });
