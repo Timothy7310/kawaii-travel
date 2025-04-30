@@ -8,7 +8,9 @@
 
     <template #content>
       <div class="mx-auto w-full max-w-sm py-6 flex flex-col gap-4">
-        <h2 class="text-lg font-semibold leading-none tracking-tight">
+        <h2
+          class="text-lg font-semibold leading-none tracking-tight text-black dark:text-white"
+        >
           {{ orderNumber ? `${orderNumber}.` : "" }} {{ title }}
         </h2>
 
@@ -23,12 +25,6 @@
         >
           Закрыть
         </UButton>
-        <!-- <button @click="open = false">Закрыть</button> -->
-        <!-- <DrawerFooter>
-                  <DrawerClose as-child>
-                    <Button variant="outline">Закрыть</Button>
-                  </DrawerClose>
-                </DrawerFooter> -->
       </div>
     </template>
   </UDrawer>

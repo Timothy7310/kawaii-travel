@@ -2,5 +2,5 @@
 @import "@nuxt/ui";
 
 body {
-  @apply bg-gray-950 text-gray-100 min-h-dvh grid grid-rows-1;
+  @apply bg-fuchsia-50 dark:bg-gray-950 text-cyan-950 dark:text-gray-100 min-h-dvh grid grid-rows-1;
 }

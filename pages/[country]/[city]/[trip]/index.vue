@@ -4,11 +4,11 @@
     <BaseMap
       v-if="currentPoints.length > 0"
       :tour-route="currentPoints"
-      class="h-full w-full rounded-2xl overflow-hidden bg-gray-800 animate-pulse"
+      class="h-full w-full rounded-2xl overflow-hidden bg-slate-300 dark:bg-gray-800 animate-pulse"
     />
     <template #placeholder>
       <div
-        class="h-full w-full rounded-2xl overflow-hidden bg-gray-800 animate-pulse"
+        class="h-full w-full rounded-2xl overflow-hidden bg-slate-300 dark:bg-gray-800 animate-pulse"
       ></div>
     </template>
   </ClientOnly>

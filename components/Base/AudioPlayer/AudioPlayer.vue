@@ -3,7 +3,7 @@
     <audio
       ref="playerRef"
       controls
-      class="bg-gradient-to-br from-gray-500 from-40% to-cyan-600 rounded-md"
+      class="bg-gradient-to-br from-gray-500 from-40% to-cyan-600 rounded-md w-full"
       @play="isPlaying = true"
       @pause="isPlaying = false"
     >
@@ -22,7 +22,7 @@
         Назад на 10 секунд
       </UButton>
       <button
-        class="cursor-pointer text-blue-300"
+        class="cursor-pointer text-blue-400 dark:text-blue-300"
         :aria-label="isPlaying ? 'Пауза' : 'Воспроизведение'"
         @click="togglePlayPause"
       >
