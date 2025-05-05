@@ -15,5 +15,5 @@
 <script setup lang="ts">
 import SharedTotoro from "~/components/Shared/Totoro.vue";
 
-defineProps<{ isAnimate: boolean; orderNumber?: number }>();
+defineProps<{ isAnimate: boolean; orderNumber?: string }>();
 </script>

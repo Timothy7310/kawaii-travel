@@ -32,7 +32,7 @@
 
 <script setup lang="ts">
 // name: 'BaseMarker'
-defineProps<{ orderNumber: number; title: string; audio: string }>();
+defineProps<{ orderNumber: string; title: string; audio: string }>();
 
 const isOpen = ref(false);
 </script>

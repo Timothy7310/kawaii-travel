@@ -18,8 +18,8 @@
       </ol-tile-layer>
 
       <template
-        v-for="{ coordinates, audio, orderNumber, title } in tourRoute"
-        :key="`marker-${index}`"
+        v-for="{ coordinates, audio, orderNumber, title, id } in tourRoute"
+        :key="`marker-${id}`"
       >
         <ol-overlay
           :position="fromLonLat(coordinates)"
