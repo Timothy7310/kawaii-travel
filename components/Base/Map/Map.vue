@@ -17,19 +17,17 @@
         <ol-source-osm />
       </ol-tile-layer>
 
-      <template
-        v-for="{ coordinates, audio, orderNumber, title, id } in tourRoute"
-        :key="`marker-${id}`"
-      >
+      <template v-for="point in tourRoute" :key="`marker-${id}`">
         <ol-overlay
-          :position="fromLonLat(coordinates)"
+          :position="fromLonLat(point.coordinates)"
           :positioning="'center-center'"
           :stop-event="false"
         >
           <BaseMarker
-            :audio="audio"
-            :order-number="orderNumber"
-            :title="title"
+            :audio="point.audio"
+            :order-number="point.orderNumber"
+            :title="point.title"
+            :text="point.text"
           />
         </ol-overlay>
       </template>

@@ -4,3 +4,30 @@
 body {
   @apply bg-fuchsia-50 dark:bg-gray-950 text-cyan-950 dark:text-gray-100 min-h-dvh grid grid-rows-1;
 }
+
+/* Стили для текста точки маршрута */
+.v-html-point-text {
+  @apply flex flex-col gap-3;
+  scrollbar-width: thin;
+}
+
+.v-html-point-text .kanji {
+  font-family: "Mochiy Pop P One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--color-fuchsia-300);
+}
+
+.v-html-point-text ul {
+  @apply flex flex-col gap-3 pl-4;
+  list-style: japanese-formal;
+}
+
+.v-html-point-text a {
+  @apply underline text-blue-300 font-semibold;
+  text-underline-offset: 3px;
+  text-decoration-style: wavy;
+}
+.v-html-point-text a:not(:is(:hover, :focus)) {
+  text-decoration-color: color-mix(in srgb, currentColor, transparent 75%);
+}

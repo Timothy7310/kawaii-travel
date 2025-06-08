@@ -2,6 +2,8 @@ export type TripPoint = {
   audio: string;
   coordinates: [number, number];
   orderNumber?: string;
+  title?: string;
+  text?: string;
 };
 
 export type TripData = {

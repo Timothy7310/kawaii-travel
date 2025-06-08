@@ -88,6 +88,10 @@ export default defineNuxtConfig({
         name: "Cherry Bomb One",
         provider: "google",
       },
+      {
+        name: "Mochiy Pop P One",
+        provider: "google",
+      },
     ],
   },
 });
