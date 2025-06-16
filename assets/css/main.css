@@ -18,9 +18,11 @@ body {
   color: var(--color-fuchsia-300);
 }
 
-.v-html-point-text ul {
-  @apply flex flex-col gap-3 pl-4;
-  list-style: japanese-formal;
+.v-html-point-text ul,
+.v-html-point-text ol {
+  @apply flex flex-col gap-3;
+  list-style: japanese-informal;
+  padding: revert;
 }
 
 .v-html-point-text a {
