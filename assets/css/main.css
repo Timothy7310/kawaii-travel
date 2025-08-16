@@ -33,3 +33,7 @@ body {
 .v-html-point-text a:not(:is(:hover, :focus)) {
   text-decoration-color: color-mix(in srgb, currentColor, transparent 75%);
 }
+
+.v-html-point-text blockquote {
+  @apply pl-2 border-l border-black dark:border-white italic;
+}
