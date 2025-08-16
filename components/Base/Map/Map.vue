@@ -17,7 +17,7 @@
         <ol-source-osm />
       </ol-tile-layer>
 
-      <template v-for="point in tourRoute" :key="`marker-${id}`">
+      <template v-for="(point, index) in tourRoute" :key="`marker-${index}`">
         <ol-overlay
           :position="fromLonLat(point.coordinates)"
           :positioning="'center-center'"
