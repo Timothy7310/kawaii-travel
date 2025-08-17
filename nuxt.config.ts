@@ -64,7 +64,7 @@ export default defineNuxtConfig({
   //   port: 3000,
   // },
 
-  modules: ["@pinia/nuxt", "nuxt-vuefire", "@nuxt/ui"],
+  modules: ["@pinia/nuxt", "nuxt-vuefire", "@nuxt/ui", "nuxt-swiper", "@nuxt/image"],
 
   vuefire: {
     config: {

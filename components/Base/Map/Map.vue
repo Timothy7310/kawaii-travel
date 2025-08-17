@@ -28,6 +28,7 @@
             :order-number="point.orderNumber"
             :title="point.title"
             :text="point.text"
+            :images="point.images"
           />
         </ol-overlay>
       </template>

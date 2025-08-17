@@ -15,6 +15,8 @@
           {{ orderNumber ? `${orderNumber}.` : "" }} {{ title }}
         </h2>
 
+        <BaseCarousel v-if="images?.length" :images="images" />
+
         <BaseAudioPlayer v-if="audio" :audio="audio" />
 
         <div
@@ -44,6 +46,7 @@ defineProps<{
   title?: string;
   audio: string;
   text?: string;
+  images: any;
 }>();
 
 const isOpen = ref(false);
