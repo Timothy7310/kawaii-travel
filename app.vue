@@ -10,17 +10,18 @@
 </template>
 
 <script setup>
-import { useFirestore, useCollection } from "vuefire";
-import { collection } from "firebase/firestore";
-
-const db = useFirestore();
-const tripsStore = useTripsStore();
+// import { useFirestore, useCollection } from "vuefire";
+// import { collection } from "firebase/firestore";
 
 // Получение даты из firestore
-const trips = useCollection(collection(db, "data"), {
-  once: true,
-  maxRefDepth: 0,
-});
+// const db = useFirestore();
+// const trips = useCollection(collection(db, "data"), {
+//   once: true,
+//   maxRefDepth: 0,
+// });
+// tripsStore.trips = trips.value[0];
 
-tripsStore.trips = trips.value[0];
+const tripsStore = useTripsStore();
+const { data } = await useFetch("/api/data/");
+tripsStore.trips = data.value;
 </script>

@@ -17,6 +17,4 @@ const currentCities = computed(() => {
     []
   );
 });
-
-console.log(route);
 </script>

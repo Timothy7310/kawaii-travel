@@ -25,6 +25,45 @@
           class="max-h-52 overflow-y-scroll v-html-point-text"
         ></div>
 
+        <UCollapsible class="flex flex-col gap-2">
+          <UButton
+            label="Доп. информация"
+            color="neutral"
+            variant="subtle"
+            trailing-icon="i-lucide-chevron-down"
+            block
+          />
+
+          <template #content>
+            <div class="flex flex-col gap-2">
+              <h3 class="text-xl font-medium mb-1">Замечания по маршруту</h3>
+              <p>
+                Вы можете помочь проекту, написав на почту свою пожелания по
+                маршруту. Ошибки в тексте, более интересные места, свои
+                фотографии или подкорректировать кооридинаты точку
+              </p>
+              <p>
+                Заранее, больше спасибо вам
+                <span class="text-fuchsia-300 font-bold">^_^</span>
+              </p>
+              <div class="flex items-center gap-2">
+                <a
+                  :href="`mailto:timothy@zipker.ru?subject=Маршрут:${routeTitle}. Точка:${orderNumber}. ${title}`"
+                  class="underline underline-offset-2 decoration-fuchsia-300 font-medium"
+                >
+                  Почта
+                </a>
+                <button
+                  class="underline underline-offset-2 decoration-dashed decoration-fuchsia-300 cursor-pointer"
+                  @click="copyCurrentCoordinates"
+                >
+                  {{ isCopy ? "Скопировано" : "Скопировать координаты" }}
+                </button>
+              </div>
+            </div>
+          </template>
+        </UCollapsible>
+
         <UButton
           variant="outline"
           color="neutral"
@@ -42,6 +81,7 @@
 <script setup lang="ts">
 // name: 'BaseMarker'
 defineProps<{
+  routeTitle?: string;
   orderNumber?: string;
   title?: string;
   audio: string;
@@ -50,4 +90,14 @@ defineProps<{
 }>();
 
 const isOpen = ref(false);
+
+const isCopy = ref(false);
+function copyCurrentCoordinates() {
+  navigator.geolocation.getCurrentPosition((position) => {
+    const coords = `Координаты: ${position.coords.latitude}, ${position.coords.longitude}`;
+    navigator.clipboard.writeText(coords);
+  });
+  isCopy.value = true;
+  setTimeout(() => (isCopy.value = false), 1000);
+}
 </script>

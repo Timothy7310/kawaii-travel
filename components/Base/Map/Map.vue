@@ -24,6 +24,7 @@
           :stop-event="false"
         >
           <BaseMarker
+            :route-title="routeTitle"
             :audio="point.audio"
             :order-number="point.orderNumber"
             :title="point.title"
@@ -48,7 +49,7 @@
 <script setup lang="ts">
 import { fromLonLat } from "ol/proj";
 
-const props = defineProps<{ tourRoute: any[] }>();
+const props = defineProps<{ tourRoute: any[]; routeTitle?: string }>();
 
 const view = ref({
   center: props.tourRoute[0].coordinates, // Стартовая позиция
