@@ -7,7 +7,9 @@
     />
 
     <template #content>
-      <div class="mx-auto w-full max-w-sm py-6 flex flex-col gap-4">
+      <div
+        class="mx-auto w-full max-w-sm py-6 px-4 flex flex-col gap-4 overflow-y-scroll"
+      >
         <h2
           v-if="title || orderNumber"
           class="text-lg font-semibold leading-none tracking-tight text-black dark:text-white"
@@ -22,7 +24,7 @@
         <div
           v-if="text"
           v-html="text"
-          class="max-h-52 overflow-y-scroll v-html-point-text"
+          class="max-h-52 overflow-y-scroll v-html-point-text shrink-0"
         ></div>
 
         <UCollapsible class="flex flex-col gap-2">

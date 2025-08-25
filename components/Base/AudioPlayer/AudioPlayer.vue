@@ -246,74 +246,38 @@
         color="info"
         variant="subtle"
         class="justify-center cursor-pointer"
+        aria-label="Назад на 10 секунд"
         @click="handleSeekBackward"
       >
-        Назад на 10 секунд
+        <Icon name="material-symbols:replay-10-rounded" size="24" />
       </UButton>
       <button
         class="cursor-pointer text-blue-400 dark:text-blue-300"
         :aria-label="isPlaying ? 'Пауза' : 'Воспроизведение'"
         @click="togglePlayPause"
       >
-        <svg
+        <Icon
           v-if="isPlaying"
-          xmlns="http://www.w3.org/2000/svg"
-          width="32"
-          height="32"
-          viewBox="0 0 24 24"
-        >
-          <!-- Icon from Material Line Icons by Vjacheslav Trushkin - https://github.com/cyberalien/line-md/blob/master/license.txt -->
-          <path
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M13 15L8 18L8 6L13 9L13 9M13 9L18 12L18 12L13 15L13 15"
-          >
-            <animate
-              fill="freeze"
-              attributeName="d"
-              dur="0.3s"
-              keyTimes="0;0.33;1"
-              values="M13 15L8 18L8 6L13 9L13 9M13 9L18 12L18 12L13 15L13 15;M13 15L8 18L8 6L13 9L13 15M13 9L18 12L18 12L13 15L13 9;M9 18L7 18L7 6L9 6L9 18M15 6L17 6L17 18L15 18L15 6"
-            />
-          </path>
-        </svg>
-        <svg
+          name="kawaii-icon:play-to-pause-transition"
+          size="32"
+          mode="svg"
+        />
+        <Icon
           v-else
-          xmlns="http://www.w3.org/2000/svg"
-          width="32"
-          height="32"
-          viewBox="0 0 24 24"
-        >
-          <!-- Icon from Material Line Icons by Vjacheslav Trushkin - https://github.com/cyberalien/line-md/blob/master/license.txt -->
-          <path
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M9 18L7 18L7 6L9 6L9 18M15 6L17 6L17 18L15 18L15 6"
-          >
-            <animate
-              fill="freeze"
-              attributeName="d"
-              dur="0.3s"
-              keyTimes="0;0.66;1"
-              values="M9 18L7 18L7 6L9 6L9 18M15 6L17 6L17 18L15 18L15 6;M13 15L8 18L8 6L13 9L13 15M13 9L18 12L18 12L13 15L13 9;M13 15L8 18L8 6L13 9L13 9M13 9L18 12L18 12L13 15L13 15"
-            />
-          </path>
-        </svg>
+          name="kawaii-icon:pause-to-play-transition"
+          size="32"
+          mode="svg"
+        />
       </button>
       <UButton
         size="lg"
         color="info"
         variant="subtle"
         class="justify-center cursor-pointer"
+        aria-label="Вперёд на 10 секунд"
         @click="handleSeekForward"
       >
-        Вперёд на 10 секунд
+        <Icon name="material-symbols:forward-10-rounded" size="24" />
       </UButton>
     </div>
   </div>

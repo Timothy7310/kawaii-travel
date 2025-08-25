@@ -100,4 +100,12 @@ export default defineNuxtConfig({
       },
     ],
   },
+  icon: {
+    customCollections: [
+      {
+        prefix: "kawaii-icon",
+        dir: "./assets/icons",
+      },
+    ],
+  },
 });
