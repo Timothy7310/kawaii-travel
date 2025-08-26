@@ -70,7 +70,17 @@ export default defineNuxtConfig({
     "@nuxt/ui",
     "nuxt-swiper",
     "@nuxt/image",
+    "yandex-metrika-module-nuxt3",
   ],
+
+  yandexMetrika: {
+    id: "103893646",
+    defer: true,
+    clickmap: true,
+    trackLinks: true,
+    accurateTrackBounce: true,
+    webvisor: true,
+  },
 
   vuefire: {
     config: {
