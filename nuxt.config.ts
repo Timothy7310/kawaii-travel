@@ -68,7 +68,6 @@ export default defineNuxtConfig({
     "@pinia/nuxt",
     "nuxt-vuefire",
     "@nuxt/ui",
-    "nuxt-swiper",
     "@nuxt/image",
     "yandex-metrika-module-nuxt3",
   ],
@@ -117,5 +116,8 @@ export default defineNuxtConfig({
         dir: "./assets/icons",
       },
     ],
+    clientBundle: {
+      scan: true,
+    },
   },
 });
