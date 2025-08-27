@@ -1140,7 +1140,7 @@ export default defineEventHandler((event) => {
                 ],
               },
               {
-                url: "/japan/kyoto/nijo",
+                url: "/japan/kyoto/nijo/",
                 name: "nijo",
                 title: "Замок Нидзё",
                 id: 7,

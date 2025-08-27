@@ -9,7 +9,7 @@
       >
         <NuxtLink
           :to="item.url"
-          class="text-2xl tab:text-3xl font-medium underline"
+          class="text-2xl tab:text-3xl underline underline-offset-2"
         >
           {{ item.title }}
         </NuxtLink>

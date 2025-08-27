@@ -102,11 +102,24 @@ export default defineNuxtConfig({
       {
         name: "Cherry Bomb One",
         provider: "google",
+        // для лого  かわいい Travel
+        unicodeRange: [
+          "U+304B",
+          "U+308F",
+          "U+3044",
+          "U+0054",
+          "U+0072",
+          "U+0061",
+          "U+0076",
+          "U+0065",
+          "U+006C",
+        ],
       },
       {
         name: "Mochiy Pop P One",
         provider: "google",
       },
+      { name: "Roboto", provider: "google" },
     ],
   },
   icon: {
