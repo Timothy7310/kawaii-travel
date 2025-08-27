@@ -117,6 +117,10 @@ export default defineNuxtConfig({
       },
     ],
     clientBundle: {
+      icons: [
+        "kawaii-icon:pause-to-play-transition",
+        "kawaii-icon:play-to-pause-transition",
+      ],
       scan: true,
     },
   },

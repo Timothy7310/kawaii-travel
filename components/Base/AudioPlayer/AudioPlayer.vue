@@ -6,7 +6,7 @@
     </audio>
 
     <div
-      class="grid grid-cols-[1fr_auto] items-center gap-y-1 gap-x-2 p-4 bg-linear-to-br from-gray-700 from-40% to-cyan-800 rounded-md w-full"
+      class="grid grid-cols-[1fr_auto] items-center gap-y-1 gap-x-2 p-4 bg-linear-to-br from-fuchsia-200 dark:from-gray-700 from-40% to-blue-400 dark:to-cyan-800 rounded-md w-full"
     >
       <input
         type="range"
@@ -21,7 +21,7 @@
       <div class="flex items-center gap-1">
         <button
           :aria-label="isMuted ? 'Включить звук' : 'Выключить звук'"
-          class="cursor-pointer"
+          class="cursor-pointer text-white"
           @click="toggleMute"
         >
           <!-- Полный звук -->
@@ -308,7 +308,7 @@ const progressStyle = computed(() => {
   return {
     "--progress": `${progressPercent.value}%`,
     "--progress-color": "var(--color-blue-400)",
-    "--remaining-color": "var(--color-gray-300)",
+    "--remaining-color": "var(--color-white)",
   };
 });
 
