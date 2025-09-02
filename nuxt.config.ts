@@ -49,7 +49,13 @@ export default defineNuxtConfig({
         },
         {
           name: "theme-color",
+          media: "(prefers-color-scheme: dark)",
           content: "#030712",
+        },
+        {
+          name: "theme-color",
+          media: "(prefers-color-scheme: light)",
+          content: "#fdf4ff",
         },
       ],
     },
