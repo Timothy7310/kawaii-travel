@@ -79,11 +79,17 @@ const updateUserLocation: PositionCallback = (position) => {
   }
 };
 
+const toast = useToast();
 onMounted(() => {
   if (navigator.geolocation) {
     geoId.value = navigator.geolocation.watchPosition(
       updateUserLocation,
-      (error) => console.error("Ошибка геолокации:", error),
+      (error) => {
+        toast.add({
+          title: `Ошибка геолокации: ${error.message}`,
+          color: "error",
+        });
+      },
       { enableHighAccuracy: true, timeout: 5000 }
     );
   }

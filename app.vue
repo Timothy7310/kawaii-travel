@@ -1,6 +1,6 @@
 <template>
   <!-- <NuxtErrorBoundary> -->
-  <UApp>
+  <UApp :toaster="toaster">
     <NuxtLayout>
       <NuxtLoadingIndicator />
       <NuxtPage />
@@ -24,4 +24,6 @@
 const tripsStore = useTripsStore();
 const { data } = await useFetch("/api/data/");
 tripsStore.trips = data.value;
+
+const toaster = { position: "top-right", duration: 3500, expand: false };
 </script>

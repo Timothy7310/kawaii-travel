@@ -40,9 +40,9 @@
             <div class="flex flex-col gap-2">
               <h3 class="text-xl font-medium mb-1">Замечания по маршруту</h3>
               <p>
-                Вы можете помочь проекту, написав на почту свою пожелания по
+                Вы можете помочь проекту, написав на почту свои пожелания по
                 маршруту. Ошибки в тексте, более интересные места, свои
-                фотографии или подкорректировать кооридинаты точку
+                фотографии или подкорректировать кооридинаты точки
               </p>
               <p>
                 Заранее, больше спасибо вам
@@ -91,15 +91,31 @@ defineProps<{
   images: any;
 }>();
 
+const toast = useToast();
 const isOpen = ref(false);
 
 const isCopy = ref(false);
 function copyCurrentCoordinates() {
-  navigator.geolocation.getCurrentPosition((position) => {
-    const coords = `Координаты: ${position.coords.latitude}, ${position.coords.longitude}`;
-    navigator.clipboard.writeText(coords);
-  });
-  isCopy.value = true;
-  setTimeout(() => (isCopy.value = false), 1000);
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      const coords = `Координаты: ${position.coords.latitude}, ${position.coords.longitude}`;
+      navigator.clipboard
+        .writeText(coords)
+        .then(() => {
+          isCopy.value = true;
+          setTimeout(() => (isCopy.value = false), 1000);
+        })
+        .catch((err) => {
+          toast.add({ title: `Ошибка: ${err.message}`, color: "error" });
+        });
+    },
+    (error) => {
+      toast.add({
+        title: `Ошибка геолокации: ${error.message}`,
+        color: "error",
+      });
+    },
+    { enableHighAccuracy: true, timeout: 5000 }
+  );
 }
 </script>
