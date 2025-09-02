@@ -3337,11 +3337,27 @@ export default defineEventHandler((event) => {
                 show: true,
                 points: [
                   {
+                    audio: "/media/tokyo/otaku-tour-eng/intro.mp3",
+                    orderNumber: "",
+                    coordinates: [139.77306442894383, 35.698385289018475],
+                    title: "About the Route",
+                  },
+                  {
                     audio:
                       "/media/tokyo/otaku-tour-eng/1.0-black-market-history.mp3",
                     orderNumber: "1.0",
                     coordinates: [139.77230046265913, 35.698235945356664],
                     title: "Black Market History",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/1.0/black-market.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     title: " JR Akihabara Station Electric Town South Exit",
@@ -3349,18 +3365,48 @@ export default defineEventHandler((event) => {
                       "/media/tokyo/otaku-tour-eng/1.1-JR-Akihabara-station-electric-town-south-exit.mp3",
                     coordinates: [139.77239881902176, 35.698257990332486],
                     orderNumber: "1.1",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/1.1/JR-Akihabara-station-electric-town-south-exit.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     coordinates: [139.77194691702644, 35.69799498062292],
                     title: " Radio Kaikan",
                     audio: "/media/tokyo/otaku-tour-eng/1.2-Radio-Kaikan.mp3",
                     orderNumber: "1.2",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/1.2/radio-kaikan.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     coordinates: [139.77090281059415, 35.69731151340386],
                     audio: "/media/tokyo/otaku-tour-eng/1.3-Mansei-Bridge.mp3",
                     title: " Mansei Bridge",
                     orderNumber: "1.3",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/1.3/mansei-bridge.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     coordinates: [139.77067935702306, 35.69681084260977],
@@ -3368,6 +3414,24 @@ export default defineEventHandler((event) => {
                     orderNumber: "1.4",
                     audio:
                       "/media/tokyo/otaku-tour-eng/1.4-radio-garden-vending-machines.mp3",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/1.4/radio-garden-vending-machines.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                      {
+                        src: "/images/tokyo/otaku-tour/1.4/Akihabara-1889.jpg",
+                        alt: "Пустырь слева назывался противопожарной полосой Акихабара (ныне станция Акихабара), а в центре мост Мансейбаси. 1889 год",
+                        source: {
+                          link: "https://commons.wikimedia.org/wiki/File:ニコライ堂から見た秋葉神社火除地（現在の秋葉原）original_size.jpg",
+                          name: "wikimedia.org",
+                        },
+                      },
+                    ],
                   },
                   {
                     coordinates: [139.77072220000005, 35.69706540216106],
@@ -3375,6 +3439,48 @@ export default defineEventHandler((event) => {
                     title: " mAAch ecute Kanda Manseibashi",
                     audio:
                       "/media/tokyo/otaku-tour-eng/1.5-Mach-E-Kyu-Tsukanda-Monsebashi.mp3",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/1.5/Mach-E-Kyu-Tsukanda-Monsebashi.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                      {
+                        src: "/images/tokyo/otaku-tour/1.5/Manseibashi_Station.jpg",
+                        alt: "Оригинальное здание станции Мансейбаси",
+                        source: {
+                          link: "https://commons.wikimedia.org/wiki/File:Manseibashi_Station_original.jpg",
+                          name: "wikimedia.org",
+                        },
+                      },
+                      {
+                        src: "/images/tokyo/otaku-tour/1.5/Scene_Manseibashi_station.jpg",
+                        alt: "Район вокруг старой станции Мансэйбаси. 1882 год",
+                        source: {
+                          link: "https://www.nippon.com/ja/column/g00139/",
+                          name: "nippon.com",
+                        },
+                      },
+                      {
+                        src: "/images/tokyo/otaku-tour/1.5/Manseibashistation-front-after1923earthquake.jpg",
+                        alt: "Фотография фасада станции Мансейбаси после Великого землетрясения Канто 1923 года",
+                        source: {
+                          link: "https://commons.wikimedia.org/wiki/File:Manseibashistation-front-after1923earthquake.jpg",
+                          name: "wikimedia.org",
+                        },
+                      },
+                      {
+                        src: "/images/tokyo/otaku-tour/1.5/Theosakamainichi-earthquakepictorialedition-1923-b2-page13.jpg",
+                        alt: "Люди начинают востанавливать город после землетрясения",
+                        source: {
+                          link: "https://commons.wikimedia.org/wiki/File:Theosakamainichi-earthquakepictorialedition-1923-b2-page13.jpg",
+                          name: "wikimedia.org",
+                        },
+                      },
+                    ],
                   },
                   {
                     orderNumber: "1.6",
@@ -3382,13 +3488,33 @@ export default defineEventHandler((event) => {
                     title: "Shoheibashi Public Toilet",
                     audio:
                       "/media/tokyo/otaku-tour-eng/1.6-Shohei-Bashi-Public-Toilet.mp3",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/1.6/Shohei-Bashi-Public-Toilet.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
-                    title: " Kobu Inari Shrine",
+                    title: "Kobu Inari Shrine",
                     coordinates: [139.7696730675029, 35.69906022389659],
                     orderNumber: "1.7",
                     audio:
                       "/media/tokyo/otaku-tour-eng/1.7-Kobu-Inari-Shrine.mp3",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/1.7/Kobu-Inari-Shrine.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     coordinates: [139.7702143064667, 35.69906633143748],
@@ -3396,13 +3522,33 @@ export default defineEventHandler((event) => {
                     audio:
                       "/media/tokyo/otaku-tour-eng/2.0-From-Black-Market-to-Otaku-Center.mp3",
                     title: " From Black Market to Otaku Center",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.0/From-Black-Market-to-Otaku-Center.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     coordinates: [139.77034508589634, 35.69911931689725],
-                    title: " Dragon Star Trading Cards",
+                    title: "Dragon Star Trading Cards",
                     orderNumber: "2.1",
                     audio:
                       "/media/tokyo/otaku-tour-eng/2.1-Dragon-Star-Trading-Cards.mp3",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.1/Dragon-Star-Trading-Cards.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     orderNumber: "2.2",
@@ -3410,24 +3556,64 @@ export default defineEventHandler((event) => {
                       "/media/tokyo/otaku-tour-eng/2.2-Hei-or-Hirose-Entertainment-Yard.mp3",
                     coordinates: [139.77091962756515, 35.6990781049847],
                     title: "HEY (Hirose Entertainment Yard)",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.2/Hei-or-Hirose-Entertainment-Yard.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     orderNumber: "2.3",
                     coordinates: [139.7704565766861, 35.699233456397224],
                     audio: "/media/tokyo/otaku-tour-eng/2.3-Kotobukiya.mp3",
                     title: "Kotobukiya",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.3/Kotobukiya.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     orderNumber: "2.4",
                     audio: "/media/tokyo/otaku-tour-eng/2.4-Super-Potato.mp3",
                     title: "Super Potato",
                     coordinates: [139.77070112058234, 35.69935914335717],
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.4/Super-Potato.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     coordinates: [139.77038669999982, 35.69991085636037],
                     orderNumber: "2.5",
                     audio: "/media/tokyo/otaku-tour-eng/2.5-Junk-Street.mp3",
                     title: "Junk Street",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.5/Junk-Street.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     audio:
@@ -3435,12 +3621,32 @@ export default defineEventHandler((event) => {
                     coordinates: [139.7712231896786, 35.701842367705886],
                     orderNumber: "2.6",
                     title: "Gachapon Kaikan",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.6/Gachapon-Kaikan.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     audio: "",
                     title: "Horin Park Public Toilet",
                     coordinates: [139.76974886873936, 35.70189473047855],
                     orderNumber: "2.7",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.7/Horin-Park-Public-Toilet.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     orderNumber: "2.8",
@@ -3448,12 +3654,32 @@ export default defineEventHandler((event) => {
                     audio:
                       "/media/tokyo/otaku-tour-eng/2.8-Kanda-Myojin-Shrine.mp3",
                     title: "Kanda Myojin Shrine",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.8/Kanda-Myojin-Shrine.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     audio: "/media/tokyo/otaku-tour-eng/3.0-Otaku-Heaven.mp3",
                     orderNumber: "3.0",
                     title: "Otaku Heaven",
                     coordinates: [139.77049893056343, 35.70032740363164],
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.0/Otaku-Heaven.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     coordinates: [139.7705166824, 35.70029788525045],
@@ -3461,6 +3687,16 @@ export default defineEventHandler((event) => {
                       "/media/tokyo/otaku-tour-eng/3.1-Mandarake-Complex.mp3",
                     orderNumber: "3.1",
                     title: "Mandarake Complex",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.1/Mandarake-Complex.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     coordinates: [139.77185587088536, 35.701230084132206],
@@ -3468,36 +3704,105 @@ export default defineEventHandler((event) => {
                     audio:
                       "/media/tokyo/otaku-tour-eng/3.2-Maidreamin-idol-dori.mp3",
                     orderNumber: "3.2",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.2/Maidreamin-idol-dori.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     title: "Don Quijote",
                     coordinates: [139.77171729636234, 35.70073730307183],
                     audio: "/media/tokyo/otaku-tour-eng/3.3-Don-Quixote.mp3",
                     orderNumber: "3.3",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.3/Don-Quixote.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     orderNumber: "3.4",
                     audio: "/media/tokyo/otaku-tour-eng/3.4-AKB48.mp3",
                     title: "AKB48",
                     coordinates: [139.77195094133813, 35.70074600089922],
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.4/AKB48.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                      {
+                        src: "/images/tokyo/otaku-tour/3.4/AKB48-girls.jpg",
+                        alt: "Участницы японской женской группы AKB48",
+                        source: {
+                          link: "https://commons.wikimedia.org/wiki/File:Ax10akb18_(cropped).jpg",
+                          name: "wikimedia.org",
+                        },
+                      },
+                    ],
                   },
                   {
                     orderNumber: "3.5",
                     coordinates: [139.77168404972372, 35.700451656802244],
                     audio: "/media/tokyo/otaku-tour-eng/3.5-Animate.mp3",
                     title: "Animate",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.5/Animate.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     audio: "/media/tokyo/otaku-tour-eng/3.6-Bic-Camera.mp3",
                     orderNumber: "3.6",
-                    title: " Bic Camera",
+                    title: "Bic Camera",
                     coordinates: [139.77175730004774, 35.69984212549945],
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.6/Bic-Camera.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     audio: "",
                     title: "Akihabara Chuo–dori",
                     coordinates: [139.7713979999966, 35.698662267322256],
                     orderNumber: "3.7",
+                    text: "<p>This is an iconic shot. This bridge makes for a great background, as evidenced by the many many photos online of people in front of it. It's ok to copy or take inspiration, but we beg you to be o-bridge-inal! Can you find the best angle to capture both it and your group? Experiment with different street corners, and tag us in your favorite photo online!</p>",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.7/Akihabara-Chuo–dori.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     orderNumber: "3.8",
@@ -3505,6 +3810,16 @@ export default defineEventHandler((event) => {
                     title: "Tamashii Nations",
                     audio:
                       "/media/tokyo/otaku-tour-eng/3.8-Tamashii-Nations.mp3",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.8/Tamashii-Nations.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     audio:
@@ -3512,6 +3827,16 @@ export default defineEventHandler((event) => {
                     orderNumber: "3.9",
                     coordinates: [139.772355472356, 35.69843302569413],
                     title: "JR Akihabara Station Electric Town North Exit",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.9/JR-Akihabara-Station-Electric-Town-North-Exit.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                 ],
               },
@@ -3523,11 +3848,27 @@ export default defineEventHandler((event) => {
                 show: true,
                 points: [
                   {
+                    audio: "/media/tokyo/otaku-tour-rus/intro.mp3",
+                    orderNumber: "",
+                    coordinates: [139.77306442894383, 35.698385289018475],
+                    title: "О маршруте",
+                  },
+                  {
                     orderNumber: "1.0",
                     audio:
                       "/media/tokyo/otaku-tour-rus/1.0-black-market-history.mp3",
                     coordinates: [139.77230046265913, 35.698235945356664],
-                    title: "Black Market History",
+                    title: "История чёрного рынка",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/1.0/black-market.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     coordinates: [139.77239881902176, 35.698257990332486],
@@ -3535,18 +3876,48 @@ export default defineEventHandler((event) => {
                       "/media/tokyo/otaku-tour-rus/1.1-JR-Akihabara-station-electric-town-south-exit.mp3",
                     orderNumber: "1.1",
                     title: "JR Akihabara Station Electric Town South Exit",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/1.1/JR-Akihabara-station-electric-town-south-exit.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     coordinates: [139.77194691702644, 35.69799498062292],
                     orderNumber: "1.2",
                     audio: "/media/tokyo/otaku-tour-rus/1.2-Radio-Kaikan.mp3",
                     title: "Radio Kaikan",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/1.2/radio-kaikan.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     audio: "/media/tokyo/otaku-tour-rus/1.3-Mansei-Bridge.mp3",
                     orderNumber: "1.3",
                     coordinates: [139.77090281059415, 35.69731151340386],
                     title: "Mansei Bridge",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/1.3/mansei-bridge.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     title: "Radio Garden Vending Machines",
@@ -3554,6 +3925,24 @@ export default defineEventHandler((event) => {
                     orderNumber: "1.4",
                     audio:
                       "/media/tokyo/otaku-tour-rus/1.4-radio-garden-vending-machines.mp3",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/1.4/radio-garden-vending-machines.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                      {
+                        src: "/images/tokyo/otaku-tour/1.4/Akihabara-1889.jpg",
+                        alt: "Пустырь слева назывался противопожарной полосой Акихабара (ныне станция Акихабара), а в центре мост Мансейбаси. 1889 год",
+                        source: {
+                          link: "https://commons.wikimedia.org/wiki/File:ニコライ堂から見た秋葉神社火除地（現在の秋葉原）original_size.jpg",
+                          name: "wikimedia.org",
+                        },
+                      },
+                    ],
                   },
                   {
                     title: "mAAch ecute Kanda Manseibashi",
@@ -3561,6 +3950,48 @@ export default defineEventHandler((event) => {
                     coordinates: [139.77072220000005, 35.69706540216106],
                     audio:
                       "/media/tokyo/otaku-tour-rus/1.5-Mach-E-Kyu-Tsukanda-Monsebashi.mp3",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/1.5/Mach-E-Kyu-Tsukanda-Monsebashi.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                      {
+                        src: "/images/tokyo/otaku-tour/1.5/Manseibashi_Station.jpg",
+                        alt: "Оригинальное здание станции Мансейбаси",
+                        source: {
+                          link: "https://commons.wikimedia.org/wiki/File:Manseibashi_Station_original.jpg",
+                          name: "wikimedia.org",
+                        },
+                      },
+                      {
+                        src: "/images/tokyo/otaku-tour/1.5/Scene_Manseibashi_station.jpg",
+                        alt: "Район вокруг старой станции Мансэйбаси. 1882 год",
+                        source: {
+                          link: "https://www.nippon.com/ja/column/g00139/",
+                          name: "nippon.com",
+                        },
+                      },
+                      {
+                        src: "/images/tokyo/otaku-tour/1.5/Manseibashistation-front-after1923earthquake.jpg",
+                        alt: "Фотография фасада станции Мансейбаси после Великого землетрясения Канто 1923 года",
+                        source: {
+                          link: "https://commons.wikimedia.org/wiki/File:Manseibashistation-front-after1923earthquake.jpg",
+                          name: "wikimedia.org",
+                        },
+                      },
+                      {
+                        src: "/images/tokyo/otaku-tour/1.5/Theosakamainichi-earthquakepictorialedition-1923-b2-page13.jpg",
+                        alt: "Люди начинают востанавливать город после землетрясения",
+                        source: {
+                          link: "https://commons.wikimedia.org/wiki/File:Theosakamainichi-earthquakepictorialedition-1923-b2-page13.jpg",
+                          name: "wikimedia.org",
+                        },
+                      },
+                    ],
                   },
                   {
                     audio:
@@ -3568,6 +3999,16 @@ export default defineEventHandler((event) => {
                     coordinates: [139.76888485972373, 35.69817527700731],
                     title: "Shoheibashi Public Toilet",
                     orderNumber: "1.6",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/1.6/Shohei-Bashi-Public-Toilet.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     orderNumber: "1.7",
@@ -3575,6 +4016,16 @@ export default defineEventHandler((event) => {
                     title: "Kobu Inari Shrine",
                     audio:
                       "/media/tokyo/otaku-tour-rus/1.7-Kobu-Inari-Shrine.mp3",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/1.7/Kobu-Inari-Shrine.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     title: "From Black Market to Otaku Center",
@@ -3582,6 +4033,16 @@ export default defineEventHandler((event) => {
                     orderNumber: "2.0",
                     audio:
                       "/media/tokyo/otaku-tour-rus/2.0-From-Black-Market-to-Otaku-Center.mp3",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.0/From-Black-Market-to-Otaku-Center.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     coordinates: [139.77034508589634, 35.69911931689725],
@@ -3589,6 +4050,16 @@ export default defineEventHandler((event) => {
                       "/media/tokyo/otaku-tour-rus/2.1-Dragon-Star-Trading-Cards.mp3",
                     title: "Dragon Star Trading Cards",
                     orderNumber: "2.1",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.1/Dragon-Star-Trading-Cards.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     audio:
@@ -3596,24 +4067,64 @@ export default defineEventHandler((event) => {
                     coordinates: [139.77091962756515, 35.6990781049847],
                     orderNumber: "2.2",
                     title: "HEY (Hirose Entertainment Yard)",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.2/Hei-or-Hirose-Entertainment-Yard.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     coordinates: [139.7704565766861, 35.699233456397224],
                     title: "Kotobukiya",
                     orderNumber: "2.3",
                     audio: "/media/tokyo/otaku-tour-rus/2.3-Kotobukiya.mp3",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.3/Kotobukiya.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     audio: "/media/tokyo/otaku-tour-rus/2.4-Super-Potato.mp3",
                     orderNumber: "2.4",
                     coordinates: [139.77070112058234, 35.69935914335717],
                     title: "Super Potato",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.4/Super-Potato.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     orderNumber: "2.5",
                     title: "Junk Street",
                     audio: "/media/tokyo/otaku-tour-rus/2.5-Junk-Street.mp3",
                     coordinates: [139.77038669999982, 35.69991085636037],
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.5/Junk-Street.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     coordinates: [139.7712231896786, 35.701842367705886],
@@ -3621,12 +4132,32 @@ export default defineEventHandler((event) => {
                       "/media/tokyo/otaku-tour-rus/2.6-Gachapon-Kaikan.mp3",
                     title: "Gachapon Kaikan",
                     orderNumber: "2.6",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.6/Gachapon-Kaikan.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     orderNumber: "2.7",
                     audio: "",
                     title: "Horin Park Public Toilet",
                     coordinates: [139.76974886873936, 35.70189473047855],
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.7/Horin-Park-Public-Toilet.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     orderNumber: "2.8",
@@ -3634,12 +4165,32 @@ export default defineEventHandler((event) => {
                     title: "Kanda Myojin Shrine",
                     audio:
                       "/media/tokyo/otaku-tour-rus/2.8-Kanda-Myojin-Shrine.mp3",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/2.8/Kanda-Myojin-Shrine.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     title: "Otaku Heaven",
                     audio: "/media/tokyo/otaku-tour-rus/3.0-Otaku-Heaven.mp3",
                     coordinates: [139.77049893056343, 35.70032740363164],
                     orderNumber: "3.0",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.0/Otaku-Heaven.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     title: "Mandarake Complex",
@@ -3647,6 +4198,16 @@ export default defineEventHandler((event) => {
                       "/media/tokyo/otaku-tour-rus/3.1-Mandarake-Complex.mp3",
                     orderNumber: "3.1",
                     coordinates: [139.7705166824, 35.70029788525045],
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.1/Mandarake-Complex.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     coordinates: [139.77185587088536, 35.701230084132206],
@@ -3654,36 +4215,104 @@ export default defineEventHandler((event) => {
                     audio:
                       "/media/tokyo/otaku-tour-rus/3.2-Maidreamin-idol-dori.mp3",
                     orderNumber: "3.2",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.2/Maidreamin-idol-dori.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     audio: "/media/tokyo/otaku-tour-rus/3.3-Don-Quixote.mp3",
                     orderNumber: "3.3",
                     coordinates: [139.77171729636234, 35.70073730307183],
                     title: "Don Quijote",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.3/Don-Quixote.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     audio: "/media/tokyo/otaku-tour-rus/3.4-AKB48.mp3",
                     orderNumber: "3.4",
                     title: "AKB48",
                     coordinates: [139.77195094133813, 35.70074600089922],
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.4/AKB48.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                      {
+                        src: "/images/tokyo/otaku-tour/3.4/AKB48-girls.jpg",
+                        alt: "Участницы японской женской группы AKB48",
+                        source: {
+                          link: "https://commons.wikimedia.org/wiki/File:Ax10akb18_(cropped).jpg",
+                          name: "wikimedia.org",
+                        },
+                      },
+                    ],
                   },
                   {
                     audio: "/media/tokyo/otaku-tour-rus/3.5-Animate.mp3",
                     title: "Animate",
                     coordinates: [139.77168404972372, "35.700451656802244"],
                     orderNumber: "3.5",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.5/Animate.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     coordinates: [139.77175730004774, 35.69984212549945],
                     audio: "/media/tokyo/otaku-tour-rus/3.6-Bic-Camera.mp3",
                     title: "Bic Camera",
                     orderNumber: "3.6",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.6/Bic-Camera.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     orderNumber: "3.7",
                     audio: "",
                     title: "Akihabara Chuo–dori",
                     coordinates: [139.7713979999966, 35.698662267322256],
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.7/Akihabara-Chuo–dori.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     orderNumber: "3.8",
@@ -3691,6 +4320,16 @@ export default defineEventHandler((event) => {
                       "/media/tokyo/otaku-tour-rus/3.8-Tamashii-Nations.mp3",
                     coordinates: [139.77298839647523, 35.69911838199046],
                     title: "Tamashii Nations",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.8/Tamashii-Nations.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                   {
                     orderNumber: "3.9",
@@ -3698,6 +4337,16 @@ export default defineEventHandler((event) => {
                     audio:
                       "/media/tokyo/otaku-tour-rus/3.9-JR-Akihabara-Station-Electric-Town-North-Exit.mp3",
                     title: "JR Akihabara Station Electric Town North Exit",
+                    images: [
+                      {
+                        src: "/images/tokyo/otaku-tour/3.9/JR-Akihabara-Station-Electric-Town-North-Exit.jpg",
+                        alt: "",
+                        source: {
+                          link: "https://www.walkingtours.tokyo/akihabara/",
+                          name: "walkingtours.tokyo",
+                        },
+                      },
+                    ],
                   },
                 ],
               },
