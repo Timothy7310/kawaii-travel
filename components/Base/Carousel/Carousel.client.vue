@@ -39,7 +39,7 @@
           <NuxtImg
             :src="preview.src"
             :alt="preview.alt"
-            class="object-contain max-h-80vh rounded-xl"
+            class="object-contain w-full max-h-80vh rounded-xl"
           />
         </div>
       </template>
