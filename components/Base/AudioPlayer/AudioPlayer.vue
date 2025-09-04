@@ -245,7 +245,7 @@
         size="lg"
         color="info"
         variant="subtle"
-        class="justify-center cursor-pointer"
+        class="justify-center cursor-pointer shadow shadow-fuchsia-200 dark:shadow-cyan-100/60 active:shadow-none active:scale-95"
         aria-label="Назад на 10 секунд"
         @click="handleSeekBackward"
       >
@@ -273,7 +273,7 @@
         size="lg"
         color="info"
         variant="subtle"
-        class="justify-center cursor-pointer"
+        class="justify-center cursor-pointer shadow shadow-fuchsia-200 dark:shadow-cyan-100/60 active:shadow-none active:scale-95"
         aria-label="Вперёд на 10 секунд"
         @click="handleSeekForward"
       >

@@ -56,7 +56,7 @@
                   Почта
                 </a>
                 <button
-                  class="underline underline-offset-2 decoration-dashed decoration-fuchsia-300 cursor-pointer"
+                  class="underline underline-offset-2 decoration-dashed decoration-fuchsia-300 cursor-pointer active:scale-95"
                   @click="copyCurrentCoordinates"
                 >
                   {{ isCopy ? "Скопировано" : "Скопировать координаты" }}
@@ -70,7 +70,7 @@
           variant="outline"
           color="neutral"
           size="xl"
-          class="justify-center cursor-pointer"
+          class="justify-center cursor-pointer active:scale-95"
           @click="isOpen = false"
         >
           Закрыть
