@@ -1,0 +1,87 @@
+<template>
+  <div>
+    <ol-map
+      ref="map"
+      :loadTilesWhileAnimating="true"
+      style="height: 100%"
+      @movestart="isUserInteracting = true"
+    >
+      <ol-view
+        ref="view"
+        :center="view.center"
+        :zoom="view.zoom"
+        :projection="view.projection"
+      />
+
+      <ol-tile-layer>
+        <ol-source-osm />
+      </ol-tile-layer>
+
+      <template v-for="(point, index) in tourRoute" :key="`marker-${index}`">
+        <ol-overlay
+          :position="fromLonLat(point.coordinates)"
+          :positioning="'center-center'"
+          :stop-event="false"
+        >
+          <RouteMarker
+            :audio="point.audio"
+            :order-number="point.orderNumber"
+            :title="point.title"
+            :text="point.text"
+            :images="point.images"
+          />
+        </ol-overlay>
+      </template>
+
+      <ol-overlay
+        v-if="userLocation"
+        :position="userLocation"
+        positioning="center-center"
+        :stop-event="false"
+      >
+        <NoFaceMarker is-animate />
+      </ol-overlay>
+    </ol-map>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { fromLonLat } from "ol/proj";
+import RouteMarker from "./RouteMarker.vue";
+import type { TripPoint } from "@/shared/types";
+
+const props = defineProps<{ tourRoute: TripPoint[] }>();
+
+const view = ref({
+  center: props.tourRoute[0].coordinates,
+  zoom: 10,
+  projection: "EPSG:3857",
+  _initialCenterSet: false,
+});
+
+const geoId = ref<null | number>(null);
+const userLocation = ref<null | number[]>(null);
+const isUserInteracting = ref(false);
+
+const updateUserLocation: PositionCallback = (position) => {
+  const coords = fromLonLat([position.coords.longitude, position.coords.latitude]);
+  userLocation.value = coords;
+
+  if (!isUserInteracting.value && !view.value._initialCenterSet) {
+    view.value.center = coords;
+    view.value._initialCenterSet = true;
+  }
+};
+
+onMounted(() => {
+  if (navigator.geolocation) {
+    geoId.value = navigator.geolocation.watchPosition(
+      updateUserLocation,
+      (error) => console.error("Ошибка геолокации:", error),
+      { enableHighAccuracy: true, timeout: 5000 }
+    );
+  }
+});
+
+onUnmounted(() => geoId.value && navigator.geolocation.clearWatch(geoId.value));
+</script>

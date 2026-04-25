@@ -12,11 +12,11 @@
 <script setup>
 import { useFirestore, useCollection } from "vuefire";
 import { collection } from "firebase/firestore";
+import { useTripsStore } from "@/entities/trip";
 
 const db = useFirestore();
 const tripsStore = useTripsStore();
 
-// Получение даты из firestore
 const trips = useCollection(collection(db, "data"), {
   once: true,
   maxRefDepth: 0,

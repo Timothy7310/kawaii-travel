@@ -1,9 +1,31 @@
 import tailwindcss from "@tailwindcss/vite";
+import { fileURLToPath, URL } from "node:url";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
   devtools: { enabled: true },
+
+  // FSD: alias for src directory
+  alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+
+  // FSD: move Nuxt-specific dirs into src/app/
+  dir: {
+    pages: "./src/app/routes",
+    layouts: "./src/app/layouts",
+    plugins: "./src/app/plugins",
+  },
+
+  // FSD: auto-import shared UI components
+  components: [
+    { path: "./src/shared/ui", pathPrefix: false },
+  ],
+
+  // FSD: auto-import entity stores
+  imports: {
+    dirs: ["src/entities/trip/model"],
+  },
+
   css: [
     "~/assets/css/main.css",
     "vue3-openlayers/dist/vue3-openlayers.css",
