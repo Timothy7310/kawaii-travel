@@ -1,14 +1,38 @@
 import tailwindcss from "@tailwindcss/vite";
+import { fileURLToPath } from "node:url";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
   devtools: { enabled: true },
+
+  alias: {
+    "@": fileURLToPath(new URL("./src", import.meta.url)),
+  },
+
+  dir: {
+    pages: "src/app/routes",
+    layouts: "src/app/layouts",
+    middleware: "src/app/middleware",
+    plugins: "src/app/plugins",
+  },
+
   css: [
-    "~/assets/css/main.css",
+    "~/src/shared/assets/css/main.css",
     "vue3-openlayers/dist/vue3-openlayers.css",
     "ol/ol.css",
   ],
+
+  components: {
+    dirs: [
+      { path: "~/src/shared/ui", pathPrefix: false },
+      { path: "~/src/widgets", pathPrefix: false },
+    ],
+  },
+
+  imports: {
+    dirs: ["src/entities/trip/model"],
+  },
 
   app: {
     head: {
@@ -65,11 +89,6 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
   },
 
-  // devServer: {
-  //   host: "0.0.0.0",
-  //   port: 3000,
-  // },
-
   modules: [
     "@pinia/nuxt",
     "nuxt-vuefire",
@@ -97,8 +116,6 @@ export default defineNuxtConfig({
       messagingSenderId: "699843888234",
       appId: "1:699843888234:web:a48d347ae5b683a569b613",
     },
-    // Авторизация и другие сервисы
-    // auth: true,
     firestore: true,
     storage: true,
   },
@@ -108,7 +125,6 @@ export default defineNuxtConfig({
       {
         name: "Cherry Bomb One",
         provider: "google",
-        // для лого  かわいい Travel
         unicodeRange: [
           "U+304B",
           "U+308F",
@@ -128,11 +144,12 @@ export default defineNuxtConfig({
       { name: "Roboto", provider: "google" },
     ],
   },
+
   icon: {
     customCollections: [
       {
         prefix: "kawaii-icon",
-        dir: "./assets/icons",
+        dir: "./src/shared/assets/icons",
       },
     ],
     clientBundle: {
