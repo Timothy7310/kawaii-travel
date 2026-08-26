@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:feature-sliced.design)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\('include',[]\\), indent=2\\)\\)\")",
+      "Bash(cp -r TripMap trip-map)",
+      "Bash(cp -r TripPointMarker trip-point-marker)"
+    ]
+  }
+}
