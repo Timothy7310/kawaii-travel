@@ -48,11 +48,20 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{ images: any }>();
+import { ref } from "vue";
+
+/** Универсальная картинка UI-кита: без привязки к бизнес-домену. */
+type CarouselImage = {
+  src: string;
+  alt?: string;
+  source?: { link: string; name: string };
+};
+
+defineProps<{ images: CarouselImage[] }>();
 
 const isPreviewOpen = ref(false);
-const preview = ref<Nullable<any>>(null);
-const previewImg = (payload: any) => {
+const preview = ref<Nullable<CarouselImage>>(null);
+const previewImg = (payload: CarouselImage) => {
   preview.value = payload;
   isPreviewOpen.value = true;
 };

@@ -18,21 +18,14 @@ export default defineNuxtConfig({
   },
 
   css: [
-    "~/src/shared/assets/css/main.css",
+    "~/src/app/styles/main.css",
     "vue3-openlayers/dist/vue3-openlayers.css",
     "ol/ol.css",
   ],
 
-  components: {
-    dirs: [
-      { path: "~/src/shared/ui", pathPrefix: false },
-      { path: "~/src/widgets", pathPrefix: false },
-    ],
-  },
-
-  imports: {
-    dirs: ["src/entities/trip/model"],
-  },
+  // FSD: компоненты слоёв импортируются явно через публичные API слайсов
+  // (@/shared/ui, @/pages/*), поэтому глобальное автоимпортирование выключено.
+  components: { dirs: [] },
 
   app: {
     head: {
@@ -149,7 +142,7 @@ export default defineNuxtConfig({
     customCollections: [
       {
         prefix: "kawaii-icon",
-        dir: "./src/shared/assets/icons",
+        dir: "./src/shared/ui/icons",
       },
     ],
     clientBundle: {

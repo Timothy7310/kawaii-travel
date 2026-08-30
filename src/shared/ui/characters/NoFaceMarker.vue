@@ -13,5 +13,7 @@
 </template>
 
 <script setup lang="ts">
+import NoFace from "./NoFace.vue";
+
 defineProps<{ isAnimate: boolean }>();
 </script>

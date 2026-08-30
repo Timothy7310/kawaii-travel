@@ -81,13 +81,17 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from "vue";
+import type { TripPointImage } from "@/entities/trip";
+import { AudioPlayer, Carousel, TotoroMarker } from "@/shared/ui";
+
 defineProps<{
   routeTitle?: string;
   orderNumber?: string;
   title?: string;
   audio: string;
   text?: string;
-  images: any;
+  images?: TripPointImage[];
 }>();
 
 const toast = useToast();

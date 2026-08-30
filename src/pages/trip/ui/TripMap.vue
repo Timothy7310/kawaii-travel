@@ -47,9 +47,13 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref } from "vue";
 import { fromLonLat } from "ol/proj";
+import type { TripPoint } from "@/entities/trip";
+import { NoFaceMarker } from "@/shared/ui";
+import TripPointMarker from "./TripPointMarker.vue";
 
-const props = defineProps<{ tourRoute: any[]; routeTitle?: string }>();
+const props = defineProps<{ tourRoute: TripPoint[]; routeTitle?: string }>();
 
 const view = ref({
   center: props.tourRoute[0].coordinates,

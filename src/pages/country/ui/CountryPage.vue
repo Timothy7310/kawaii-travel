@@ -5,16 +5,15 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
+import { useRoute } from "vue-router";
+import { findCountry, useTripsStore } from "@/entities/trip";
+import { List } from "@/shared/ui";
+
 const route = useRoute();
 const tripsStore = useTripsStore();
 
-const country = computed(() => route.params.country);
-const currentCities = computed(() => {
-  if (!tripsStore.trips?.countries?.length) return [];
-
-  return (
-    tripsStore.trips.countries.find((x) => x.name === country.value)?.cities ||
-    []
-  );
-});
+const currentCities = computed(
+  () => findCountry(tripsStore.trips, String(route.params.country))?.cities ?? []
+);
 </script>

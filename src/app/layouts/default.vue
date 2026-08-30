@@ -8,3 +8,7 @@
     </Container>
   </div>
 </template>
+
+<script setup lang="ts">
+import { Container, Logo } from "@/shared/ui";
+</script>

@@ -1,29 +1,21 @@
 <template>
-  <!-- <NuxtErrorBoundary> -->
   <UApp :toaster="toaster">
     <NuxtLayout>
       <NuxtLoadingIndicator />
       <NuxtPage />
     </NuxtLayout>
   </UApp>
-  <!-- </NuxtErrorBoundary> -->
 </template>
 
-<script setup>
-// import { useFirestore, useCollection } from "vuefire";
-// import { collection } from "firebase/firestore";
+<script setup lang="ts">
+import { useTripsStore } from "@/entities/trip";
+import type { Trips } from "@/entities/trip";
 
-// Получение даты из firestore
-// const db = useFirestore();
-// const trips = useCollection(collection(db, "data"), {
-//   once: true,
-//   maxRefDepth: 0,
-// });
-// tripsStore.trips = trips.value[0];
-
+// Инициализация приложения: загружаем дерево маршрутов один раз на старте.
 const tripsStore = useTripsStore();
-const { data } = await useFetch("/api/data/");
-tripsStore.trips = data.value;
+const { data } = await useFetch<Trips>("/api/data/");
 
-const toaster = { position: "top-right", duration: 3500, expand: false };
+if (data.value) tripsStore.trips = data.value;
+
+const toaster = { position: "top-right" as const, duration: 3500, expand: false };
 </script>

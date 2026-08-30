@@ -284,6 +284,8 @@
 </template>
 
 <script setup lang="ts">
+import { computed, onMounted, ref, watch } from "vue";
+
 defineProps<{ audio: string }>();
 
 const playerRef = ref<HTMLAudioElement>();

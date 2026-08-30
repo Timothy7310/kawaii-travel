@@ -13,5 +13,7 @@
 </template>
 
 <script setup lang="ts">
+import Totoro from "./Totoro.vue";
+
 defineProps<{ isAnimate: boolean; orderNumber?: string }>();
 </script>

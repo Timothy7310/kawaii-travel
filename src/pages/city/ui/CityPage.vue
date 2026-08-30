@@ -7,19 +7,20 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
+import { useRoute } from "vue-router";
+import { findCity, useTripsStore } from "@/entities/trip";
+import { List } from "@/shared/ui";
+
 const route = useRoute();
 const tripsStore = useTripsStore();
 
-const country = computed(() => route.params.country);
-const city = computed(() => route.params.city);
-
-const currentTrips = computed(() => {
-  if (!tripsStore.trips?.countries?.length) return [];
-
-  return (
-    tripsStore.trips.countries
-      .find((x) => x.name === country.value)
-      ?.cities.find((x) => x.name === city.value)?.trips || []
-  );
-});
+const currentTrips = computed(
+  () =>
+    findCity(
+      tripsStore.trips,
+      String(route.params.country),
+      String(route.params.city)
+    )?.trips ?? []
+);
 </script>
