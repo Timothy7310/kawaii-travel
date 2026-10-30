@@ -1,15 +1,22 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
 
-export type TripPointImageSource = {
+export type TripPointSource = {
   link: string;
   name: string;
 };
+
+export type TripPointImageSource = TripPointSource;
 
 export type TripPointImage = {
   src: string;
   alt?: string;
   source?: TripPointImageSource;
+  author?: string;
+  license?: {
+    name: string;
+    link?: string;
+  };
 };
 
 export type TripPoint = {
@@ -18,6 +25,7 @@ export type TripPoint = {
   orderNumber?: string;
   title?: string;
   text?: string;
+  sources?: TripPointSource[];
   images?: TripPointImage[];
 };
 

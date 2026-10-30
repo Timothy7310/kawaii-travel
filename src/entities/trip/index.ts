@@ -7,5 +7,6 @@ export type {
   TripPoint,
   TripPointImage,
   TripPointImageSource,
+  TripPointSource,
 } from "./model/trip";
 export { findCountry, findCity, findTrip } from "./lib/find-trip";

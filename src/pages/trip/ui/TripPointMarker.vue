@@ -38,6 +38,21 @@
 
           <template #content>
             <div class="flex flex-col gap-2">
+              <template v-if="sources?.length">
+                <h3 class="text-xl font-medium mb-1">Источники</h3>
+                <ul class="flex flex-col gap-2">
+                  <li v-for="source in sources" :key="source.link">
+                    <a
+                      :href="source.link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="underline underline-offset-2"
+                    >
+                      {{ source.name }}
+                    </a>
+                  </li>
+                </ul>
+              </template>
               <h3 class="text-xl font-medium mb-1">Замечания по маршруту</h3>
               <p>
                 Вы можете помочь проекту, написав на почту свои пожелания по
@@ -82,7 +97,7 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
-import type { TripPointImage } from "@/entities/trip";
+import type { TripPointImage, TripPointSource } from "@/entities/trip";
 import { AudioPlayer, Carousel, TotoroMarker } from "@/shared/ui";
 
 defineProps<{
@@ -91,6 +106,7 @@ defineProps<{
   title?: string;
   audio: string;
   text?: string;
+  sources?: TripPointSource[];
   images?: TripPointImage[];
 }>();
 

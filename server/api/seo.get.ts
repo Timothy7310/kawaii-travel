@@ -119,6 +119,26 @@ export default defineEventHandler(async (event) => {
   const structure = {
     "/": DEFAULT,
     "/japan/": { title: "Kawaii Travel — Япония" },
+    "/japan/gujo-hachiman/": {
+      title: "Гудзё-Хатиман | Kawaii Travel",
+      meta: [
+        {
+          name: "description",
+          content:
+            "Гудзё-Хатиман в Японии: старые кварталы, водные каналы и замок. Планируйте прогулку с Kawaii Travel.",
+        },
+      ],
+    },
+    "/japan/gujo-hachiman/water-town-and-castle/": {
+      title: "Гудзё-Хатиман: город воды и замок | Kawaii Travel",
+      meta: [
+        {
+          name: "description",
+          content:
+            "Пеший маршрут по Гудзё-Хатиману: 19 остановок от станции через храмы, канал Игава, переулок Янака и источник Соги к замку и мосту Синбаси.",
+        },
+      ],
+    },
     "/japan/kyoto/": {
       title:
         "Аудиоэкскурсии по Киото | Kawaii Travel - Путеводитель по древней столице Японии",

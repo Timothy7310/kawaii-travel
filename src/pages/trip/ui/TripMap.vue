@@ -3,11 +3,11 @@
     <ol-map
       ref="map"
       :loadTilesWhileAnimating="true"
-      style="height: 100%"
+      class="h-full"
       @movestart="isUserInteracting = true"
     >
       <ol-view
-        ref="view"
+        ref="mapView"
         :center="view.center"
         :zoom="view.zoom"
         :projection="view.projection"
@@ -29,6 +29,7 @@
             :order-number="point.orderNumber"
             :title="point.title"
             :text="point.text"
+            :sources="point.sources"
             :images="point.images"
           />
         </ol-overlay>
@@ -49,15 +50,22 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from "vue";
 import { fromLonLat } from "ol/proj";
+import { boundingExtent, containsCoordinate } from "ol/extent";
+import type View from "ol/View";
 import type { TripPoint } from "@/entities/trip";
 import { NoFaceMarker } from "@/shared/ui";
 import TripPointMarker from "./TripPointMarker.vue";
 
 const props = defineProps<{ tourRoute: TripPoint[]; routeTitle?: string }>();
 
+const mapView = ref<{ fit: View["fit"] } | null>(null);
+const routeExtent = computed(() =>
+  boundingExtent(props.tourRoute.map((point) => fromLonLat(point.coordinates)))
+);
+
 const view = ref({
-  center: props.tourRoute[0].coordinates,
-  zoom: 10,
+  center: fromLonLat(props.tourRoute[0].coordinates),
+  zoom: 15,
   projection: "EPSG:3857",
   _initialCenterSet: false,
 });
@@ -73,7 +81,7 @@ const updateUserLocation: PositionCallback = (position) => {
   ]);
   userLocation.value = coords;
 
-  if (!isUserInteracting.value) {
+  if (!isUserInteracting.value && containsCoordinate(routeExtent.value, coords)) {
     if (!view.value._initialCenterSet) {
       view.value.center = coords;
       view.value._initialCenterSet = true;
@@ -82,7 +90,13 @@ const updateUserLocation: PositionCallback = (position) => {
 };
 
 const toast = useToast();
-onMounted(() => {
+onMounted(async () => {
+  await nextTick();
+  mapView.value?.fit(routeExtent.value, {
+    padding: [40, 40, 40, 40],
+    maxZoom: 17,
+  });
+
   if (navigator.geolocation) {
     geoId.value = navigator.geolocation.watchPosition(
       updateUserLocation,
