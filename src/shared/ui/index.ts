@@ -1,3 +1,4 @@
+export { default as AudioPlayback } from "./AudioPlayback.vue";
 export { default as AudioPlayer } from "./AudioPlayer.vue";
 export { default as Carousel } from "./Carousel.vue";
 export { default as Container } from "./Container.vue";

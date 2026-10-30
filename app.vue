@@ -4,10 +4,14 @@
       <NuxtLoadingIndicator />
       <NuxtPage />
     </NuxtLayout>
+    <ClientOnly>
+      <AudioPlayback />
+    </ClientOnly>
   </UApp>
 </template>
 
 <script setup lang="ts">
+import { AudioPlayback } from "~/src/shared/ui";
 import { useTripsStore } from "@/entities/trip";
 import type { Trips } from "@/entities/trip";
 

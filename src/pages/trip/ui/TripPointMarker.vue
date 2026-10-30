@@ -19,7 +19,11 @@
 
         <Carousel v-if="images?.length" :images="images" />
 
-        <AudioPlayer v-if="audio" :audio="audio" />
+        <AudioPlayer
+          v-if="audio"
+          :audio="audio"
+          :title="[orderNumber, title].filter(Boolean).join('. ')"
+        />
 
         <div
           v-if="text"

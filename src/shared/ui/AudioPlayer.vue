@@ -1,21 +1,18 @@
 <template>
   <div class="w-full flex flex-col gap-2">
-    <audio ref="playerRef" @play="isPlaying = true" @pause="isPlaying = false">
-      <source :src="audio" type="audio/mpeg" />
-      Ваш браузер не поддерживает аудио элемент.
-    </audio>
-
     <div
       class="grid grid-cols-[1fr_auto] items-center gap-y-1 gap-x-2 p-4 bg-linear-to-br from-fuchsia-200 dark:from-gray-700 from-40% to-blue-400 dark:to-cyan-800 rounded-md w-full"
     >
       <input
         type="range"
         class="progress-bar"
-        v-model="progress"
+        v-model.number="progress"
         :max="duration"
+        min="0"
+        step="0.1"
+        aria-label="Позиция аудиозаписи"
+        :disabled="!isCurrent || !duration"
         :style="progressStyle"
-        @input="handleProgressChange"
-        @change="handleProgressChangeEnd"
       />
 
       <div class="flex items-center gap-1">
@@ -224,12 +221,11 @@
         <input
           type="range"
           class="volume-slider"
-          v-model="volume"
+          v-model.number="volume"
           min="0"
           max="1"
           step="0.1"
           :style="volumeStyle"
-          @input="handleVolumeChange"
         />
       </div>
 
@@ -240,12 +236,17 @@
       </div>
     </div>
 
+    <p v-if="errorMessage" role="alert" class="text-sm text-gray-700 dark:text-gray-300">
+      {{ errorMessage }}
+    </p>
+
     <div class="grid grid-cols-[1fr_auto_1fr] gap-3">
       <UButton
         size="lg"
         color="info"
         variant="subtle"
         class="justify-center cursor-pointer shadow shadow-fuchsia-200 dark:shadow-cyan-100/60 active:shadow-none active:scale-95"
+        :disabled="!isCurrent || !duration"
         aria-label="Назад на 10 секунд"
         @click="handleSeekBackward"
       >
@@ -274,6 +275,7 @@
         color="info"
         variant="subtle"
         class="justify-center cursor-pointer shadow shadow-fuchsia-200 dark:shadow-cyan-100/60 active:shadow-none active:scale-95"
+        :disabled="!isCurrent || !duration"
         aria-label="Вперёд на 10 секунд"
         @click="handleSeekForward"
       >
@@ -284,126 +286,47 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
+import { formatAudioTime, useAudioPlaybackStore } from "../lib/audio-playback";
 
-defineProps<{ audio: string }>();
+interface IProps {
+  audio: string;
+  title?: string;
+}
 
-const playerRef = ref<HTMLAudioElement>();
-const isPlaying = ref(false);
-const currentTime = ref(0);
-const duration = ref(0);
-const progress = ref(0);
-const volume = ref(1);
-const isMuted = ref(false);
-let isSeeking = false;
-let lastVolumeBeforeMute = 1;
-
-const progressPercent = computed(() => {
-  return duration.value > 0 ? (progress.value / duration.value) * 100 : 0;
+const props = withDefaults(defineProps<IProps>(), { title: "Аудиогид" });
+const playback = useAudioPlaybackStore();
+const isCurrent = computed(() => playback.activeTrack?.src === props.audio);
+const isPlaying = computed(() => isCurrent.value && playback.isPlaying);
+const currentTime = computed(() => isCurrent.value ? playback.currentTime : 0);
+const duration = computed(() => isCurrent.value ? playback.duration : 0);
+const errorMessage = computed(() =>
+  isCurrent.value || !playback.activeTrack ? playback.errorMessage : ""
+);
+const progress = computed({
+  get: () => currentTime.value,
+  set: (value: number) => { if (isCurrent.value) playback.seek(value); },
 });
-const volumePercent = computed(() => {
-  return volume.value * 100;
+const volume = computed({
+  get: () => playback.volume,
+  set: (value: number) => playback.setVolume(value),
 });
+const isMuted = computed(() => volume.value === 0);
+const progressStyle = computed(() => ({
+  "--progress": `${duration.value > 0 ? currentTime.value / duration.value * 100 : 0}%`,
+  "--progress-color": "var(--color-blue-400)",
+  "--remaining-color": "var(--color-white)",
+}));
+const volumeStyle = computed(() => ({
+  "--volume-progress": `${volume.value * 100}%`,
+  "--volume-color": "var(--color-blue-400)",
+  "--volume-bg": "var(--color-black)",
+}));
 
-const progressStyle = computed(() => {
-  return {
-    "--progress": `${progressPercent.value}%`,
-    "--progress-color": "var(--color-blue-400)",
-    "--remaining-color": "var(--color-white)",
-  };
-});
-
-const volumeStyle = computed(() => {
-  return {
-    "--volume-progress": `${volumePercent.value}%`,
-    "--volume-color": "var(--color-blue-400)",
-    "--volume-bg": "var(--color-black)",
-  };
-});
-
-onMounted(() => {
-  if (!playerRef.value) return;
-  const audio = playerRef.value;
-
-  audio.addEventListener("timeupdate", () => {
-    if (isSeeking) return;
-
-    currentTime.value = audio.currentTime;
-    duration.value = audio.duration;
-  });
-
-  audio.addEventListener("loadedmetadata", () => {
-    duration.value = audio.duration;
-  });
-});
-
-const togglePlayPause = () => {
-  if (!playerRef.value) return;
-  isPlaying.value ? playerRef.value.pause() : playerRef.value.play();
-};
-
-const handleSeekBackward = () => {
-  if (!playerRef.value) return;
-  playerRef.value.currentTime = Math.max(0, playerRef.value.currentTime - 10);
-};
-
-const handleSeekForward = () => {
-  if (!playerRef.value) return;
-
-  const duration = playerRef.value.duration || 0;
-  playerRef.value.currentTime = Math.min(
-    duration,
-    playerRef.value.currentTime + 10
-  );
-};
-
-const handleProgressChange = (e: any) => {
-  isSeeking = true;
-  currentTime.value = parseFloat(e.target.value);
-};
-
-const handleProgressChangeEnd = () => {
-  if (!playerRef.value) return;
-  isSeeking = false;
-  playerRef.value.currentTime = progress.value;
-};
-
-const handleVolumeChange = (e: any) => {
-  if (!playerRef.value) return;
-
-  const newVolume = parseFloat(e.target.value);
-  volume.value = newVolume;
-  playerRef.value.volume = newVolume;
-  isMuted.value = newVolume === 0;
-};
-
-const toggleMute = () => {
-  if (!playerRef.value) return;
-
-  if (isMuted.value) {
-    volume.value = lastVolumeBeforeMute;
-    playerRef.value.volume = lastVolumeBeforeMute;
-  } else {
-    lastVolumeBeforeMute = volume.value;
-    volume.value = 0;
-    playerRef.value.volume = 0;
-  }
-  isMuted.value = !isMuted.value;
-};
-
-const formatTime = (seconds: number) => {
-  if (!seconds) return "00:00";
-  const minutes = Math.floor(seconds / 60);
-  const remainingSeconds = Math.floor(seconds % 60);
-  return `${String(minutes).padStart(2, "0")}:${String(
-    remainingSeconds
-  ).padStart(2, "0")}`;
-};
-
-watch(currentTime, (newVal) => {
-  if (isSeeking) return;
-  progress.value = newVal;
-});
+const togglePlayPause = () => playback.toggle({ src: props.audio, title: props.title });
+const handleSeekBackward = () => playback.seek(currentTime.value - 10);
+const handleSeekForward = () => playback.seek(currentTime.value + 10);
+const toggleMute = () => playback.toggleMute();
+const formatTime = formatAudioTime;
 </script>
 
 <style>

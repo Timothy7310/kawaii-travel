@@ -1,5 +1,5 @@
 <template>
-  <div class="grid grid-rows-[auto_1fr] h-full py-4">
+  <div class="grid grid-rows-[auto_1fr] h-full py-4" :class="{ 'pb-24': playback.activeTrack }">
     <header>
       <Logo />
     </header>
@@ -11,4 +11,7 @@
 
 <script setup lang="ts">
 import { Container, Logo } from "@/shared/ui";
+import { useAudioPlaybackStore } from "~/src/shared/lib/audio-playback";
+
+const playback = useAudioPlaybackStore();
 </script>
