@@ -1,4 +1,5 @@
 import { magome } from "../data/magome";
+import { asukaCycling } from "../data/asuka";
 
 export default defineEventHandler((event) => {
   const data = {
@@ -3294,6 +3295,7 @@ export default defineEventHandler((event) => {
             id: 2,
             show: true,
             trips: [
+              asukaCycling,
               {
                 url: "/japan/nara/park/",
                 name: "park",

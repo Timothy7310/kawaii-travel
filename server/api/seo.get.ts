@@ -869,6 +869,16 @@ export default defineEventHandler(async (event) => {
         },
       ],
     },
+    "/japan/nara/asuka-cycling/": {
+      title: "Веломаршрут по Асуке | Kawaii Travel",
+      meta: [
+        {
+          name: "description",
+          content:
+            "10 остановок на велосипеде по Асуке: камень Масуда, музей росписей Такамацудзука, террасы Инабучи, Исибутай и древние храмы. Краткие рассказы с источниками.",
+        },
+      ],
+    },
     "/japan/nara/park/": {
       title:
         "Аудиоэкскурсия по Парку Нара | Олени, Великий Будда и храмы | Kawaii Travel",
