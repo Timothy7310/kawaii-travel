@@ -1,3 +1,5 @@
+import { magome } from "../data/magome";
+
 export default defineEventHandler((event) => {
   const data = {
     countries: [
@@ -8,6 +10,7 @@ export default defineEventHandler((event) => {
         id: 1,
         show: true,
         cities: [
+          magome,
           {
             url: "/japan/gujo-hachiman/",
             title: "Гудзё-Хатиман",

@@ -11,6 +11,7 @@ export type TripPointImageSource = TripPointSource;
 export type TripPointImage = {
   src: string;
   alt?: string;
+  fit?: "cover" | "contain";
   source?: TripPointImageSource;
   author?: string;
   license?: {

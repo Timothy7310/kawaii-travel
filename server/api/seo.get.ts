@@ -119,6 +119,26 @@ export default defineEventHandler(async (event) => {
   const structure = {
     "/": DEFAULT,
     "/japan/": { title: "Kawaii Travel — Япония" },
+    "/japan/magome/": {
+      title: "Магомэ | Kawaii Travel",
+      meta: [
+        {
+          name: "description",
+          content:
+            "Магомэ и исторический тракт Накасендо. Пеший маршрут от станции Нагисо через Цумаго, водопады и старую чайную к Магомэ.",
+        },
+      ],
+    },
+    "/japan/magome/nakasendo-trail/": {
+      title: "Тракт Накасендо: Нагисо — Цумаго — Магомэ | Kawaii Travel",
+      meta: [
+        {
+          name: "description",
+          content:
+            "19 остановок по Накасендо от Нагисо через Цумаго к Магомэ: насыпь Увакубо, масугата, водопады, чайная Итикокутоти, перевал и смотровая. Краткие рассказы с источниками.",
+        },
+      ],
+    },
     "/japan/gujo-hachiman/": {
       title: "Гудзё-Хатиман | Kawaii Travel",
       meta: [

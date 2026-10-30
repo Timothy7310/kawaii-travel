@@ -16,7 +16,8 @@
         <NuxtImg
           :src="item.src"
           :alt="item.alt"
-          class="w-full h-60 object-cover rounded-xl cursor-zoom-in"
+          class="w-full h-60 rounded-xl cursor-zoom-in"
+          :class="item.fit === 'contain' ? 'object-contain' : 'object-cover'"
           @click="() => previewImg(item)"
         />
         <figcaption class="text-xs text-gray-700 dark:text-white">
@@ -69,6 +70,7 @@ import { ref } from "vue";
 type CarouselImage = {
   src: string;
   alt?: string;
+  fit?: "cover" | "contain";
   source?: { link: string; name: string };
   author?: string;
   license?: { name: string; link?: string };
